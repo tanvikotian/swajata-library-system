@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | Swajata Library Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='welcome.css') }}">
+</head>
+<body>
+
+  <div class="overlay"></div>
+
+  <div class="welcome-container">
+    <h1 class="title">📚 Welcome to <span>Swajata Library</span></h1>
+    <p class="subtitle">Empowering Knowledge, One Page at a Time</p>
+
+    <a href="{{ url_for('library') }}" class="btn">Enter Library</a>
+
+    <p class="login-text">Already a member? <a href="{{ url_for('login') }}" class="login-link">Login Here</a></p>
+  </div>
+
+  <footer>
+    <p>© 2025 Swajata Library Management System | Designed with ❤️ by You</p>
+  </footer>
+
+</body>
+</html>

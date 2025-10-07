@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swajata Library | Book Collection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='library.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>📚 Swajata Library</h1>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search for a book or author...">
+      <button onclick="searchBook()">🔍</button>
+    </div>
+  </header>
+
+  <section class="book-section">
+  {% for book in books %}
+    <div class="book-card">
+      <img src="{{ book.image }}" alt="{{ book.title }}">
+      <h3>{{ book.title }}</h3>
+      <p>by {{ book.author }}</p>
+      <p>Available Copies: {{ book.availableCopies }}</p>
+    </div>
+  {% endfor %}
+</section>
+
+
+  <footer>
+    <p>© 2025 Swajata Library Management System | Designed with ❤️ by You</p>
+  </footer>
+
+  <script>
+    function searchBook() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const books = document.querySelectorAll(".book-card");
+
+      books.forEach(book => {
+        const title = book.querySelector("h3").textContent.toLowerCase();
+        const author = book.querySelector("p").textContent.toLowerCase();
+
+        if (title.includes(input) || author.includes(input)) {
+          book.style.display = "block";
+        } else {
+          book.style.display = "none";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
